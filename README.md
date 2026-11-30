@@ -103,14 +103,15 @@ questions with every gold passage in the top 10.
 ## Part of the lla ecosystem
 
 llav is the decision layer of the **lla ecosystem** from [LLav Lab](https://github.com/llavlab). llachat is the entry
-point; llav, llavRAG and llav-memory are the open building blocks it is made of, and each is usable on its own.
+point; llav, llavRAG and llav-memory are the open building blocks we are building it on, and each is usable on its
+own.
 
 | | what it is | status |
 |---|---|---|
 | **llav** | Decision models (this repository). Every question gets a probability, so software acts only when it is confident. | llav 4B: open weights, Apache-2.0. llav Pro: coming soon |
 | [**llavRAG**](https://github.com/llavlab/llavrag) | Open-source evidence retrieval. It follows the evidence over rounds, and every step is a llav decision you can audit, on your own machine. | open source, Apache-2.0 |
 | **llav-memory** | Open-source long-term memory for agents. It remembers each user, updates and forgets, truly deletes on request, and runs locally. | Coming soon in December |
-| **llachat** | The personal agent built on all three. | invite-only test, [llachat.com](https://llachat.com) |
+| **llachat** | The personal agent we are building on llav, llavRAG and llav-memory. | invite-only test, [llachat.com](https://llachat.com) |
 
 ## Quick start
 
