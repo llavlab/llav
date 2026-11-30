@@ -1,0 +1,13 @@
+{
+ "model": "llav v0.4 research checkpoints (legacy): round0 = first-round judge, rounds = evidence-round judge (v4 evidence format)",
+ "fitted_on": "MuSiQue multi-hop retrieval rounds, 50 questions (v0.4 research setup; legacy v0.4 checkpoints only)",
+ "round0": [
+  1.228619971226088,
+  -2.182384017439978
+ ],
+ "rounds": [
+  0.9181294533443525,
+  -1.719324675049022
+ ],
+ "method": "Platt: p' = sigmoid(a*logit(p)+b)"
+}
