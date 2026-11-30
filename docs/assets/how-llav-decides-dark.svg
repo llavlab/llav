@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412" role="img" aria-labelledby="t d">
+  <title id="t">How llav 4B decides</title>
+  <desc id="d">Inputs: the question, the evidence found so far (optional, up to ten passages) and one candidate passage (title and text), truncated to 2,048 tokens. llav 4B returns P(yes), the softmax over its no and yes logits at the last position: the probability that the candidate states a fact the question needs. A Platt map from calib.json gives the final value.</desc>
+  <style>
+    .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="0.5" y="0.5" width="719" height="411" rx="20" fill="#11110F" stroke="#2A2925"/>
+  <text x="34" y="54" class="mono" font-size="17" letter-spacing="0.8" fill="#FF7A52">How llav 4B decides</text>
+  <text x="32" y="96" class="serif" font-size="31" letter-spacing="-0.4" fill="#F6F5F1">One question: <tspan font-style="italic" fill="#FF7A52">is this passage evidence?</tspan></text>
+  <path d="M 282 165.0 C 312 165.0, 292 252.0, 322 252.0" fill="none" stroke="#8E8B84" stroke-width="2"/>
+  <path d="M 282 251.0 C 312 251.0, 292 252.0, 322 252.0" fill="none" stroke="#8E8B84" stroke-width="2"/>
+  <path d="M 282 337.0 C 312 337.0, 292 252.0, 322 252.0" fill="none" stroke="#8E8B84" stroke-width="2"/>
+  <rect x="32" y="128" width="250" height="74" rx="12" fill="#1A1917" stroke="#2E2C28"/>
+  <text x="52" y="160" class="sans" font-size="20" font-weight="600" fill="#F6F5F1">Question</text>
+  <text x="52" y="186" class="sans" font-size="16" fill="#8E8B84">what needs an answer</text>
+  <rect x="32" y="214" width="250" height="74" rx="12" fill="#1A1917" stroke="#2E2C28"/>
+  <text x="52" y="246" class="sans" font-size="20" font-weight="600" fill="#F6F5F1">Evidence so far</text>
+  <text x="52" y="272" class="sans" font-size="16" fill="#8E8B84">optional, up to 10 passages</text>
+  <rect x="32" y="300" width="250" height="74" rx="12" fill="#1A1917" stroke="#2E2C28"/>
+  <text x="52" y="332" class="sans" font-size="20" font-weight="600" fill="#F6F5F1">Candidate passage</text>
+  <text x="52" y="358" class="sans" font-size="16" fill="#8E8B84">title and text</text>
+  <rect x="322" y="186" width="152" height="132" rx="16" fill="#F6F5F1"/>
+  <rect x="346" y="208" width="28" height="4" rx="2" fill="#FF7A52"/>
+  <text x="346" y="256" class="sans" font-size="25" font-weight="600" letter-spacing="-0.4" fill="#11110F">llav 4B</text>
+  <text x="346" y="288" class="mono" font-size="13" fill="#8E8B84">≤ 2,048 tokens</text>
+  <path d="M 474 252.0 L 504 252.0" stroke="#8E8B84" stroke-width="2"/>
+  <path d="M 497 245.0 L 506 252.0 L 497 259.0" fill="none" stroke="#8E8B84" stroke-width="2"/>
+  <text x="516" y="236" class="serif" font-size="72" font-style="italic" fill="#FF7A52">p</text>
+  <text x="566" y="228" class="mono" font-size="17" fill="#F6F5F1">= P(yes)</text>
+  <rect x="516" y="254" width="164" height="12" rx="6" fill="#2A2925"/>
+  <rect x="516" y="254" width="140" height="12" rx="6" fill="#FF7A52"/>
+  <text x="516" y="292" class="sans" font-size="15" fill="#BDBAB2">softmax of the no / yes</text>
+  <text x="516" y="312" class="sans" font-size="15" fill="#BDBAB2">logits, last position</text>
+  <text x="516" y="346" class="mono" font-size="13.5" fill="#8E8B84">Platt map: calib.json</text>
+</svg>

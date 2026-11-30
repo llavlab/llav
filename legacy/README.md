@@ -6,7 +6,7 @@ reference and for anyone who linked to them. They are **not** the supported way 
 **Use these instead:**
 - the open **llav 4B** decision model: <https://huggingface.co/llavapp/llav-4b>
 - **llavRAG** (engine, CLI and MCP server built on llav 4B): <https://github.com/llavlab/llavrag>
-- **llav Pro** (managed API for our larger decision model, waitlist): <https://llav.app>
+- **llav Pro** (our larger decision model as a managed service): coming soon, <https://llav.app>
 
 ## What is here
 
@@ -18,7 +18,7 @@ reference and for anyone who linked to them. They are **not** the supported way 
 | `serve/*/calib-llav-0.4.json` | Platt parameters of the v0.4 research checkpoints (not for llav 4B, which ships its own `calib.json`) |
 | `eval/calib-eval.py`, `eval/fit-calib.py`, `eval/selective-eval.py` | pure-Python utilities: Brier / log-loss / ECE, temperature and Platt fitting, selective-prediction tables over per-question score dumps |
 
-All servers accept the same JSON request as the llav decision API (`POST /v1/decisions`):
+All servers accept the same JSON request (`POST /v1/decisions`):
 
 ```json
 {"state": "{\"original_question\": \"Who directed Forrest Gump?\"}",
