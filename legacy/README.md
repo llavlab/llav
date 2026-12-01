@@ -6,7 +6,7 @@ reference and for anyone who linked to them. They are **not** the supported way 
 **Use these instead:**
 - the open **llav 4B** decision model: <https://huggingface.co/llavapp/llav-4b>
 - **llavRAG** (engine, CLI and MCP server built on llav 4B): <https://github.com/llavlab/llavrag>
-- **llav Pro** (our larger decision model as a managed service): coming soon, <https://llav.app>
+- **llav Pro** (our flagship decision model; managed API, waitlist): <https://llav.app>
 
 ## What is here
 

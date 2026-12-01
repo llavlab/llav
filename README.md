@@ -32,9 +32,9 @@ needs?* It can also condition on the evidence found so far. llav 4B is the judge
 
 ## Why llav
 
-Most AI models answer with text. Software that has to act on an answer needs something else: a yes or a no, and how
-sure the model is. A llav model answers each question with a probability. A program can act on its own when the
-probability is high, ask a person when it is not, and keep every decision for review.
+Most AI models answer with text. Software that has to act needs something else: a decision, and how sure the model
+is. A llav model reads a situation and returns decisions, not prose, with a probability for each question. A program
+can act on its own when the probability is high, ask a person when it is not, and keep every decision for review.
 
 - **One probability per question.** `P(yes)` is read from the model's *no* and *yes* logits; nothing is generated, so
   there is no free text to parse.
@@ -51,8 +51,8 @@ probability is high, ask a person when it is not, and keep every decision for re
 |---|---|---|---|
 | **llav 4B** | open decision-model weights, fine-tuned from Qwen3-Reranker-4B | Apache-2.0 | [huggingface.co/llavapp/llav-4b](https://huggingface.co/llavapp/llav-4b) |
 | **llavRAG** | retrieval engine, CLI, Python API, MCP server and Agent Skill built on llav 4B | Apache-2.0 | [github.com/llavlab/llavrag](https://github.com/llavlab/llavrag) |
-| **llav Pro** | our larger decision model as a managed service | | coming soon, [llav.app](https://llav.app) |
-| **Paper** | *Retrieval as Evidence-Conditioned Decisions: llavRAG with Cascaded llav Decision Models* | | [llav.app/llavrag#paper](https://llav.app/llavrag#paper) |
+| **llav Pro** | our flagship decision model (managed API, waitlist) | | [llav.app](https://llav.app) |
+| **Paper** | *llavRAG: Evidence-Conditioned Multi-Hop Retrieval with an Open 4B Decision Model* | | [llav.app/llavrag#paper](https://llav.app/llavrag#paper) |
 
 ## How it works
 
@@ -96,7 +96,9 @@ questions with every gold passage in the top 10.
   The fresh-2 questions were excluded from all training data, but passages overlap (the MuSiQue questions come from
   MuSiQue's training split, and their gold passages occur in the fine-tuning data). The paper reports the overlap.
 - **Compute.** llavRAG makes about 318 judgments per question here (per-dataset means 296-337, at most 390), about 3×
-  the 100 of the one-pass row. A one-pass baseline with the same budget was not measured.
+  the 100 of the one-pass row. With the same budget spent on one pass over a deeper hybrid pool, R@10 reaches 79.4
+  on MuSiQue-f2 and 79.3 on 2WikiMultiHopQA-f2; the same loop with the untuned base Qwen3-Reranker-4B as judge
+  reaches 77.3 on MuSiQue-f2 (paper, Table 9). Other off-the-shelf rerankers were not compared.
 - **Scope.** The corpora hold 6,000 to 14,000 passages of English Wikipedia text, and the questions are public
   benchmark questions. Results on your own documents may differ. Method, protocol and limitations are in the paper.
 
@@ -108,8 +110,8 @@ own.
 
 | | what it is | status |
 |---|---|---|
-| **llav** | Decision models (this repository). Every question gets a probability, so software acts only when it is confident. | llav 4B: open weights, Apache-2.0. llav Pro: coming soon |
-| [**llavRAG**](https://github.com/llavlab/llavrag) | Open-source evidence retrieval. It follows the evidence over rounds, and every step is a llav decision you can audit, on your own machine. | open source, Apache-2.0 |
+| **llav** | Decision models (this repository). They return decisions with a probability for each question, so software acts only when it is confident. | llav 4B: open weights, Apache-2.0. llav Pro, our flagship decision model (managed API, waitlist) |
+| [**llavRAG**](https://github.com/llavlab/llavrag) | Open-source evidence retrieval. It follows the evidence over rounds, with each passage judged by llav with a probability you can audit, on your own machine. | open source, Apache-2.0 |
 | **llav-memory** | Open-source long-term memory for agents. It remembers each user, updates and forgets, truly deletes on request, and runs locally. | Coming soon in December |
 | **llachat** | The personal agent we are building on llav, llavRAG and llav-memory. | invite-only test, [llachat.com](https://llachat.com) |
 
@@ -120,7 +122,7 @@ multi-round search in which llav 4B judges every candidate, and returns the top 
 sources.
 
 ```bash
-pip install llavrag             # Python 3.11-3.13
+uv tool install --python 3.12 llavrag
 llavrag download                # fetch the model weights once (16 GB, sha256-checked)
 llavrag index ./examples/docs   # the sample folder of the llavRAG repository, or your own folder
 llavrag search "Who approves international travel for the team that runs Project Kestrel?"
@@ -170,7 +172,7 @@ llavRAG at a judge endpoint of your own.
 ## Limitations
 
 - **One evaluated decision.** llav 4B is evaluated on one decision: whether a passage is evidence for a question.
-  General-purpose yes/no decisions are not evaluated, and decisions about people need qualified human review (see the
+  Other kinds of decisions are not evaluated, and decisions about people need qualified human review (see the
   model card's out-of-scope uses).
 - **In-domain fine-tuning.** The results above are on public multi-hop benchmarks whose training splits llav 4B was
   fine-tuned on (test questions excluded, passages overlapping). Results on documents unlike Wikipedia may be lower.
@@ -193,11 +195,12 @@ llavRAG at a judge endpoint of your own.
 
 ```bibtex
 @misc{sing2026llavrag,
-  title  = {Retrieval as Evidence-Conditioned Decisions: llavRAG with Cascaded llav Decision Models},
+  title  = {llavRAG: Evidence-Conditioned Multi-Hop Retrieval with an Open 4B Decision Model},
   author = {Sing, Mengyi},
   year   = {2026},
-  note   = {LLav Lab. Preprint},
-  url    = {https://llav.app/llavrag#paper}
+  note   = {LLav Lab. Preprint v0.3.1},
+  doi    = {10.5281/zenodo.24687037},
+  url    = {https://doi.org/10.5281/zenodo.24687037}
 }
 ```
 
@@ -205,7 +208,8 @@ llavRAG at a judge endpoint of your own.
 
 The code in this repository and the llav 4B weights are released under Apache-2.0. llav 4B is a fine-tune of
 [Qwen3-Reranker-4B](https://huggingface.co/Qwen/Qwen3-Reranker-4B) (Apache-2.0, Qwen team, Alibaba Cloud). The model
-card lists the training datasets and their licences. The weights of llav Pro's larger model are not released.
+card lists the training datasets and their licences. The weights of llav Pro, our flagship decision model, are not
+released.
 
 ## Contact
 
